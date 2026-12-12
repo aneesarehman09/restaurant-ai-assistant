@@ -1,0 +1,4 @@
+
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}\\x\\Scripts\\python.exe"
+}

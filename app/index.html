@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant AI Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 30px;
+        }
+        .chat {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        h2 { text-align: center; }
+        #messages {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .user { color: blue; margin: 12px 0; }
+        .bot { color: green; margin: 12px 0; }
+        .controls { display: flex; gap: 8px; }
+        input {
+            flex: 1;
+            padding: 12px;
+        }
+        button {
+            padding: 12px 20px;
+            background: #16a34a;
+            color: white;
+            border: 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat">
+        <h2>Restaurant AI Assistant 🍽️</h2>
+        <div id="messages">
+            <div class="bot">Assistant: Hello! How can I help you?</div>
+        </div>
+        <div class="controls">
+            <input id="message" placeholder="Type your message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const sessionId = crypto.randomUUID();
+
+        async function sendMessage() {
+            const input = document.getElementById("message");
+            const messages = document.getElementById("messages");
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            messages.innerHTML += `<div class="user">You: ${message}</div>`;
+            input.value = "";
+
+            try {
+                const response = await fetch("/chat", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: sessionId
+                    })
+                });
+
+                const data = await response.json();
+
+                messages.innerHTML += `<div class="bot">Assistant: ${data.response || data.detail}</div>`;
+            } catch (error) {
+                messages.innerHTML += `<div class="bot">Error: Server connection failed.</div>`;
+            }
+
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        document.getElementById("message").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") sendMessage();
+        });
+    </script>
+</body>
+</html>
