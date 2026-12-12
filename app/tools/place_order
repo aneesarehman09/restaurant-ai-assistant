@@ -1,0 +1,23 @@
+    {
+        "type": "function",
+        "function": {
+            "name": "place_order",
+            "description": "Prepare an order quote using customer details, menu price and stock.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "customer_name": {"type": "string"},
+                    "customer_phone": {"type": "string"},
+                    "item_name": {"type": "string"},
+                    "quantity": {"type": "integer"}
+                },
+                "required": [
+                    "customer_name",
+                    "customer_phone",
+                    "item_name",
+                    "quantity"
+                ]
+            }
+        }
+    }
+    
