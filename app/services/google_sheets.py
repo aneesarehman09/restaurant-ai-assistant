@@ -10,10 +10,23 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 load_dotenv(PROJECT_ROOT / ".env")
 
-CREDENTIALS_PATH = (
-    PROJECT_ROOT / "credentials" / "google_credentials.json"
+
+# Render Secret File path
+RENDER_CREDENTIALS_PATH = Path(
+    "/etc/secrets/google_credentials.json"
 )
 
+# Local and Render credentials support
+if RENDER_CREDENTIALS_PATH.exists():
+    CREDENTIALS_PATH = RENDER_CREDENTIALS_PATH
+else:
+    CREDENTIALS_PATH = (
+        PROJECT_ROOT
+        / "credentials"
+        / "google_credentials.json"
+    )
+
+# Google Sheet name
 SHEET_NAME = os.getenv(
     "GOOGLE_SHEET_NAME",
     "Restaurant_Database"
@@ -24,7 +37,7 @@ def connect_to_sheets():
 
     if not CREDENTIALS_PATH.exists():
         raise FileNotFoundError(
-            f"Credentials file not found: {CREDENTIALS_PATH}"
+            f"Google credentials file not found: {CREDENTIALS_PATH}"
         )
 
     client = gspread.service_account(
@@ -43,6 +56,11 @@ def get_sheet_data(sheet_name):
     worksheet = spreadsheet.worksheet(sheet_name)
 
     return worksheet.get_all_records()
+
+
+def get_menu():
+
+    return get_sheet_data("Prices")
 
 
 if __name__ == "__main__":
