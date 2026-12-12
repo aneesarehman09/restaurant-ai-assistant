@@ -1,0 +1,6 @@
+.env
+x/
+__pycache__/
+*.pyc
+*.db
+credentials/
